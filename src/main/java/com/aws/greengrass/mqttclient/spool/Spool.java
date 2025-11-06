@@ -213,7 +213,9 @@ public class Spool {
         SpoolMessage message;
         long id;
         while (true) {
-            id = queueOfMessageId.takeFirst();
+            // TODO: make this configurable
+            //            id = queueOfMessageId.takeFirst();
+            id = queueOfMessageId.takeLast();
             message = getMessageById(id);
             if (message != null) {
                 break;
